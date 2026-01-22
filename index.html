@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudenHub - Student Services Marketplace</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #ec4899;
+            --accent: #f59e0b;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --border: #e2e8f0;
+            --success: #10b981;
+            --shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: var(--light);
+        }
+
+        /* Header & Navigation */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 5rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: rgba(255,255,255,0.95);
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.6s ease-out 0.2s both;
+        }
+
+        .stats {
+            display: flex;
+            gap: 3rem;
+            margin-bottom: 3rem;
+            animation: fadeInUp 0.6s ease-out 0.4s both;
+        }
+
+        .stat-item {
+            text-align: center;
+            color: white;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .search-container {
+            background: white;
+            border-radius: 20px;
+            padding: 1rem;
+            max-width: 800px;
+            box-shadow: var(--shadow);
+            animation: fadeInUp 0.6s ease-out 0.6s both;
+        }
+
+        .search-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .search-tab {
+            padding: 0.5rem 1.5rem;
+            border-radius: 10px;
+            border: none;
+            background: transparent;
+            color: var(--dark);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .search-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .search-bar select {
+            padding: 1rem 1.5rem;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 1rem;
+            cursor: pointer;
+            min-width: 200px;
+        }
+
+        .search-bar button {
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .search-bar button:hover {
+            transform: scale(1.05);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Categories */
+        .categories {
+            max-width: 1400px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: #64748b;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .category-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .category-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .category-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow);
+            border-color: var(--primary);
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            transition: transform 0.3s;
+        }
+
+        .category-card:hover .category-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .category-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .category-card p {
+            color: #64748b;
+            margin-bottom: 1rem;
+        }
+
+        .category-count {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: var(--light);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Filters */
+        .filters-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .filters {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .filter-group label {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .filter-group select {
+            padding: 0.6rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .filter-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .filter-tag {
+            padding: 0.5rem 1rem;
+            background: var(--light);
+            border: 2px solid var(--border);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .filter-tag.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Services Grid */
+        .services {
+            max-width: 1400px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+            border-color: var(--primary);
+        }
+
+        .service-image {
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+        }
+
+        .service-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(255,255,255,0.95);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .service-body {
+            padding: 1.5rem;
+        }
+
+        .service-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .service-seller {
+            flex: 1;
+        }
+
+        .seller-name {
+            font-weight: 700;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .verified-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            background: var(--success);
+            color: white;
+            padding: 0.2rem 0.5rem;
+            border-radius: 10px;
+            font-size: 0.7rem;
+        }
+
+        .seller-university {
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        .service-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .service-description {
+            color: #64748b;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .service-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        .service-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 2px solid var(--border);
+        }
+
+        .price {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .price-label {
+            font-size: 0.8rem;
+            color: #64748b;
+            display: block;
+        }
+
+        .btn-small {
+            padding: 0.6rem 1.2rem;
+            font-size: 0.9rem;
+        }
+
+        /* Features */
+        .features {
+            background: white;
+            padding: 5rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .features-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+
+        .feature-item:hover {
+            background: var(--light);
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            transform: rotate(5deg);
+            transition: transform 0.3s;
+        }
+
+        .feature-item:hover .feature-icon {
+            transform: rotate(0deg) scale(1.1);
+        }
+
+        .feature-item h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: var(--dark);
+        }
+
+        .feature-item p {
+            color: #64748b;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 24px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .modal-header h3 {
+            font-size: 2rem;
+            font-weight: 800;
+        }
+
+        .close-modal {
+            font-size: 2rem;
+            cursor: pointer;
+            color: #64748b;
+            transition: color 0.3s;
+            background: none;
+            border: none;
+        }
+
+        .close-modal:hover {
+            color: var(--dark);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.6);
+        }
+
+        /* Loading State */
+        .loading {
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .spinner {
+            border: 4px solid var(--border);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .search-bar {
+                flex-direction: column;
+            }
+
+            .search-bar select {
+                min-width: 100%;
+            }
+
+            .service-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">🎓 StudenHub</div>
+            <ul class="nav-links">
+                <li><a href="#services">Browse Services</a></li>
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="#how">How It Works</a></li>
+                <li><a href="#premium">Premium</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn btn-outline" onclick="openModal('login')">Sign In</button>
+                <button class="btn btn-primary" onclick="openModal('signup')">Get Started</button>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Empower Your Student Journey</h1>
+            <p>Connect with verified students offering professional services in your university</p>
+            
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-number">10K+</span>
+                    <span class="stat-label">Active Students</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">50+</span>
+                    <span class="stat-label">Universities</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">15K+</span>
+                    <span class="stat-label">Services Completed</span>
+                </div>
+            </div>
+
+            <div class="search-container">
+                <div class="search-tabs">
+                    <button class="search-tab active" onclick="switchTab(this)">Find Services</button>
+                    <button class="search-tab" onclick="switchTab(this)">Find Students</button>
+                </div>
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="What service do you need? (e.g., Spanish translation, logo design...)">
+                    <select id="universitySelect">
+                        <option value="">All Universities</option>
+                        <option value="mit">MIT</option>
+                        <option value="stanford">Stanford</option>
+                        <option value="harvard">Harvard</option>
+                        <option value="oxford">Oxford</option>
+                        <option value="cambridge">Cambridge</option>
+                    </select>
+                    <button onclick="performSearch()">Search</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="categories" id="categories">
+        <div class="section-header">
+            <h2>Popular Categories</h2>
+            <p>Explore services from talented students worldwide</p>
+        </div>
+        <div class="category-grid">
+            <div class="category-card" onclick="filterByCategory('translation')">
+                <div class="category-icon">🌍</div>
+                <h3>Translations</h3>
+                <p>Professional translation in 40+ languages from native speakers</p>
+                <span class="category-count">1,234 services</span>
+            </div>
+            <div class="category-card" onclick="filterByCategory('tutoring')">
+                <div class="category-icon">📚</div>
+                <h3>Tutoring & Help</h3>
+                <p>Get expert guidance on assignments and coursework</p>
+                <span class="category-count">2,456 services</span>
+            </div>
+            <div class="category-card" onclick="filterByCategory('design')">
+                <div class="category-icon">🎨</div>
+                <h3>Design</h3>
+                <p>Creative design services for all your visual needs</p>
+                <span class="category-count">987 services</span>
+            </div>
+            <div class="category-card" onclick="filterByCategory('programming')">
+                <div class="category-icon">💻</div>
+                <h3>Programming</h3>
+                <p>Code review, debugging, and software development</p>
+                <span class="category-count">1,789 services</span>
+            </div>
+            <div class="category-card" onclick="filterByCategory('writing')">
+                <div class="category-icon">✍️</div>
+                <h3>Writing & Editing</h3>
+                <p>Professional writing and proofreading services</p>
+                <span class="category-count">654 services</span>
+            </div>
+            <div class="category-card" onclick="filterByCategory('marketing')">
+                <div class="category-icon">📱</div>
+                <h3>Digital Marketing</h3>
+                <p>Social media, SEO, and content marketing</p>
+                <span class="category-count">432 services</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="section-header">
+            <h2>Featured Services</h2>
+            <p>Top-rated services from our verified student community</p>
+        </div>
+
+        <div class="filters-section">
+            <div class="filters">
+                <div class="filter-group">
+                    <label>Sort by:</label>
+                    <select id="sortSelect" onchange="sortServices()">
+                        <option value="recommended">Recommended</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="rating">Top Rated</option>
+                        <option value="recent">Most Recent</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Delivery:</label>
+                    <select id="deliveryFilter" onchange="filterServices()">
+                        <option value="">Any Time</option>
+                        <option value="24h">24 Hours</option>
+                        <option value="3days">3 Days</option>
+                        <option value="week">1 Week</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Price Range:</label>
+                    <select id="priceFilter" onchange="filterServices()">
+                        <option value="">Any Price</option>
+                        <option value="0-25">$0 - $25</option>
+                        <option value="25-50">$25 - $50</option>
+                        <option value="50-100">$50 - $100</option>
+                        <option value="100+">$100+</option>
+                    </select>
+                </div>
+            </div>
+            <div class="filter-tags">
+                <span class="filter-tag active" onclick="toggleFilter(this)">All</span>
+                <span class="filter-tag" onclick="toggleFilter(this)">Premium Sellers</span>
+                <span class="filter-tag" onclick="toggleFilter(this)">Fast Delivery</span>
+                <span class="filter-tag" onclick="toggleFilter(this)">Top Rated</span>
+                <span class="filter-tag" onclick="toggleFilter(this)">New Sellers</span>
+            </div>
+        </div>
+
+        <div class="service-grid" id="serviceGrid">
+            <!-- Service cards will be generated here -->
+        </div>
+    </section>
+
+    <section class="features" id="how">
+        <div class="features-container">
+            <div class="section-header">
+                <h2>Why Choose StudenHub?</h2>
+                <p>The trusted marketplace for student services</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">✓</div>
+                    <h3>100% Verified Students</h3>
+                    <p>Strict verification using university email and student ID. Every seller is authenticated.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🌍</div>
+                    <h3>Local University Markets</h3>
+                    <p>Connect with students from your university or region for better collaboration and communication.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">💰</div>
+                    <h3>Fair Pricing</h3>
+                    <p>Student-friendly rates with transparent 10-15% commission. No hidden fees.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Secure Payments</h3>
+                    <p>Protected transactions with escrow system and money-back guarantee for peace of mind.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">⭐</div>
+                    <h3>Premium Benefits</h3>
+                    <p>Upgrade for featured listings, priority support, and advanced analytics.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📱</div>
+                    <h3>Mobile-First Design</h3>
+                    <p>Seamless experience across all devices. Manage orders on the go.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>🎓 StudenHub</h4>
+                <p>Empowering students to earn and learn together through trusted services.</p>
+            </div>
+            <div class="footer-section">
+                <h4>For Buyers</h4>
+                <ul>
+                    <li><a href="#">Browse Services</a></li>
+                    <li><a href="#">How It Works</a></li>
+                    <li><a href="#">Trust & Safety</a></li>
+                    <li><a href="#">Support</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>For Sellers</h4>
+                <ul>
+                    <li><a href="#">Start Selling</a></li>
+                    <li><a href="#">Seller Resources</a></li>
+                    <li><a href="#">Premium Plans</a></li>
+                    <li><a href="#">Success Stories</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 StudenHub. All rights reserved. | Privacy Policy | Terms of Service</p>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Welcome Back</h3>
+                <button class="close-modal" onclick="closeModal('login')">&times;</button>
+            </div>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>University Email</label>
+                    <input type="email" placeholder="you@university.edu" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Sign In</button>
+                <p style="text-align: center; margin-top: 1rem; color: #64748b;">
+                    Don't have an account? <a href="#" onclick="switchModal('login', 'signup')" style="color: var(--primary); font-weight: 600;">Sign Up</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal" id="signupModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Join StudenHub</h3>
+                <button class="close-modal" onclick="closeModal('signup')">&times;</button>
+            </div>
+            <form onsubmit="handleSignup(event)">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label>University Email</label>
+                    <input type="email" placeholder="you@university.edu" required>
+                </div>
+                <div class="form-group">
+                    <label>University</label>
+                    <select required>
+                        <option value="">Select your university</option>
+                        <option value="mit">MIT</option>
+                        <option value="stanford">Stanford University</option>
+                        <option value="harvard">Harvard University</option>
+                        <option value="oxford">University of Oxford</option>
+                        <option value="cambridge">University of Cambridge</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Student ID</label>
+                    <input type="text" placeholder="Your student ID number" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="Create a strong password" required>
+                </div>
+                <div class="form-group">
+                    <label>I want to</label>
+                    <select required>
+                        <option value="buyer">Buy services</option>
+                        <option value="seller">Offer services</option>
+                        <option value="both">Both</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Create Account</button>
+                <p style="text-align: center; margin-top: 1rem; color: #64748b;">
+                    Already have an account? <a href="#" onclick="switchModal('signup', 'login')" style="color: var(--primary); font-weight: 600;">Sign In</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Service Detail Modal -->
+    <div class="modal" id="serviceModal">
+        <div class="modal-content" style="max-width: 700px;">
+            <div class="modal-header">
+                <h3 id="modalServiceTitle">Service Details</h3>
+                <button class="close-modal" onclick="closeModal('service')">&times;</button>
+            </div>
+            <div id="serviceModalContent">
+                <!-- Service details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample service data
+        const services = [
+            {
+                id: 1,
+                title: "Professional English to Spanish Translation",
+                description: "Native Spanish speaker with 3 years of translation experience. Specialized in academic papers, business documents, and creative content.",
+                category: "translation",
+                seller: {
+                    name: "Maria Garcia",
+                    initials: "MG",
+                    university: "Universidad de Barcelona",
+                    rating: 4.9,
+                    reviews: 156,
+                    verified: true
+                },
+                price: 15,
+                priceUnit: "per 500 words",
+                delivery: "24 hours",
+                icon: "🌍",
+                premium: true,
+                rating: 4.9,
+                orders: 156
+            },
+            {
+                id: 2,
+                title: "Modern Logo & Brand Identity Design",
+                description: "Creative designer specializing in minimalist and modern branding. Includes 3 concepts, unlimited revisions, and source files.",
+                category: "design",
+                seller: {
+                    name: "Alex Smith",
+                    initials: "AS",
+                    university: "Royal College of Art",
+                    rating: 5.0,
+                    reviews: 89,
+                    verified: true
+                },
+                price: 50,
+                priceUnit: "per project",
+                delivery: "3 days",
+                icon: "🎨",
+                premium: true,
+                rating: 5.0,
+                orders: 89
+            },
+            {
+                id: 3,
+                title: "Python Programming & Code Review",
+                description: "Computer Science major specializing in Python, data structures, and algorithms. Quick debugging and code optimization.",
+                category: "programming",
+                seller: {
+                    name: "James Chen",
+                    initials: "JC",
+                    university: "MIT",
+                    rating: 4.8,
+                    reviews: 203,
+                    verified: true
+                },
+                price: 30,
+                priceUnit: "per hour",
+                delivery: "Same day",
+                icon: "💻",
+                premium: false,
+                rating: 4.8,
+                orders: 203
+            },
+            {
+                id: 4,
+                title: "Academic Essay Writing & Proofreading",
+                description: "English Literature student offering professional writing and editing services. APA, MLA, Chicago styles supported.",
+                category: "writing",
+                seller: {
+                    name: "Emma Wilson",
+                    initials: "EW",
+                    university: "Oxford University",
+                    rating: 4.9,
+                    reviews: 127,
+                    verified: true
+                },
+                price: 25,
+                priceUnit: "per 1000 words",
+                delivery: "48 hours",
+                icon: "✍️",
+                premium: false,
+                rating: 4.9,
+                orders: 127
+            },
+            {
+                id: 5,
+                title: "Social Media Content Strategy",
+                description: "Marketing student with proven track record. Create engaging content calendars and growth strategies for Instagram, TikTok, Twitter.",
+                category: "marketing",
+                seller: {
+                    name: "Sophie Martin",
+                    initials: "SM",
+                    university: "Stanford University",
+                    rating: 4.7,
+                    reviews: 94,
+                    verified: true
+                },
+                price: 40,
+                priceUnit: "per week",
+                delivery: "5 days",
+                icon: "📱",
+                premium: true,
+                rating: 4.7,
+                orders: 94
+            },
+            {
+                id: 6,
+                title: "Math & Physics Tutoring",
+                description: "PhD candidate in Physics offering comprehensive tutoring in calculus, linear algebra, mechanics, and electromagnetism.",
+                category: "tutoring",
+                seller: {
+                    name: "David Kumar",
+                    initials: "DK",
+                    university: "Cambridge University",
+                    rating: 5.0,
+                    reviews: 178,
+                    verified: true
+                },
+                price: 35,
+                priceUnit: "per hour",
+                delivery: "Flexible",
+                icon: "📚",
+                premium: false,
+                rating: 5.0,
+                orders: 178
+            }
+        ];
+
+        let filteredServices = [...services];
+        let currentCategory = '';
+
+        // Render services
+        function renderServices(servicesToRender = filteredServices) {
+            const grid = document.getElementById('serviceGrid');
+            
+            if (servicesToRender.length === 0) {
+                grid.innerHTML = '<div class="loading"><p style="font-size: 1.2rem; color: #64748b;">No services found. Try adjusting your filters.</p></div>';
+                return;
+            }
+
+            grid.innerHTML = servicesToRender.map(service => `
+                <div class="service-card" onclick="openServiceDetail(${service.id})">
+                    <div class="service-image">
+                        <span>${service.icon}</span>
+                        ${service.premium ? '<div class="service-badge">⭐ Premium</div>' : ''}
+                    </div>
+                    <div class="service-body">
+                        <div class="service-header">
+                            <div class="avatar">${service.seller.initials}</div>
+                            <div class="service-seller">
+                                <div class="seller-name">
+                                    ${service.seller.name}
+                                    ${service.seller.verified ? '<span class="verified-badge">✓</span>' : ''}
+                                </div>
+                                <div class="seller-university">${service.seller.university}</div>
+                            </div>
+                        </div>
+                        <div class="service-title">${service.title}</div>
+                        <div class="service-description">${service.description}</div>
+                        <div class="service-meta">
+                            <div class="meta-item">⭐ ${service.rating} (${service.reviews})</div>
+                            <div class="meta-item">🚀 ${service.delivery}</div>
+                            <div class="meta-item">📦 ${service.orders} orders</div>
+                        </div>
+                        <div class="service-footer">
+                            <div>
+                                <span class="price-label">Starting at</span>
+                                <div class="price">${service.price}</div>
+                            </div>
+                            <button class="btn btn-primary btn-small" onclick="event.stopPropagation(); orderService(${service.id})">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Initialize
+        renderServices();
+
+        // Search functionality
+        function performSearch() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const university = document.getElementById('universitySelect').value;
+            
+            filteredServices = services.filter(service => {
+                const matchesSearch = service.title.toLowerCase().includes(searchTerm) || 
+                                    service.description.toLowerCase().includes(searchTerm);
+                const matchesUniversity = !university || service.seller.university.toLowerCase().includes(university);
+                
+                return matchesSearch && matchesUniversity;
+            });
+            
+            renderServices();
+        }
+
+        // Tab switching
+        function switchTab(tab) {
+            document.querySelectorAll('.search-tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+        }
+
+        // Category filtering
+        function filterByCategory(category) {
+            currentCategory = category;
+            filteredServices = services.filter(service => service.category === category);
+            renderServices();
+            document.getElementById('services').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Filter tags
+        function toggleFilter(tag) {
+            const wasActive = tag.classList.contains('active');
+            document.querySelectorAll('.filter-tag').forEach(t => t.classList.remove('active'));
+            
+            if (!wasActive) {
+                tag.classList.add('active');
+                const filterText = tag.textContent;
+                
+                if (filterText === 'All') {
+                    filteredServices = [...services];
+                } else if (filterText === 'Premium Sellers') {
+                    filteredServices = services.filter(s => s.premium);
+                } else if (filterText === 'Top Rated') {
+                    filteredServices = services.filter(s => s.rating >= 4.9);
+                } else if (filterText === 'New Sellers') {
+                    filteredServices = services.filter(s => s.orders < 100);
+                }
+            } else {
+                tag.classList.add('active');
+                filteredServices = [...services];
+            }
+            
+            renderServices();
+        }
+
+        // Sort services
+        function sortServices() {
+            const sortValue = document.getElementById('sortSelect').value;
+            
+            switch(sortValue) {
+                case 'price-low':
+                    filteredServices.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-high':
+                    filteredServices.sort((a, b) => b.price - a.price);
+                    break;
+                case 'rating':
+                    filteredServices.sort((a, b) => b.rating - a.rating);
+                    break;
+                case 'recent':
+                    filteredServices.sort((a, b) => b.id - a.id);
+                    break;
+                default:
+                    filteredServices.sort((a, b) => b.orders - a.orders);
+            }
+            
+            renderServices();
+        }
+
+        // Filter services
+        function filterServices() {
+            const delivery = document.getElementById('deliveryFilter').value;
+            const priceRange = document.getElementById('priceFilter').value;
+            
+            filteredServices = services.filter(service => {
+                let matchesDelivery = true;
+                let matchesPrice = true;
+                
+                if (delivery) {
+                    matchesDelivery = service.delivery.toLowerCase().includes(delivery);
+                }
+                
+                if (priceRange) {
+                    if (priceRange === '100+') {
+                        matchesPrice = service.price >= 100;
+                    } else {
+                        const [min, max] = priceRange.split('-').map(Number);
+                        matchesPrice = service.price >= min && service.price <= max;
+                    }
+                }
+                
+                return matchesDelivery && matchesPrice;
+            });
+            
+            renderServices();
+        }
+
+        // Modal functions
+        function openModal(type) {
+            const modalId = type + 'Modal';
+            document.getElementById(modalId).classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(type) {
+            const modalId = type + 'Modal';
+            document.getElementById(modalId).classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function switchModal(from, to) {
+            closeModal(from);
+            setTimeout(() => openModal(to), 100);
+        }
+
+        function openServiceDetail(serviceId) {
+            const service = services.find(s => s.id === serviceId);
+            if (!service) return;
+            
+            document.getElementById('modalServiceTitle').textContent = service.title;
+            document.getElementById('serviceModalContent').innerHTML = `
+                <div class="service-header" style="margin-bottom: 1.5rem;">
+                    <div class="avatar" style="width: 70px; height: 70px; font-size: 2rem;">${service.seller.initials}</div>
+                    <div class="service-seller">
+                        <div class="seller-name" style="font-size: 1.2rem;">
+                            ${service.seller.name}
+                            ${service.seller.verified ? '<span class="verified-badge">✓ Verified</span>' : ''}
+                        </div>
+                        <div class="seller-university">${service.seller.university}</div>
+                        <div style="margin-top: 0.5rem;">
+                            <span style="color: var(--accent);">⭐ ${service.rating}</span>
+                            <span style="color: #64748b;"> (${service.reviews} reviews)</span>
+                        </div>
+                    </div>
+                </div>
+                <div style="margin-bottom: 1.5rem;">
+                    <h4 style="margin-bottom: 0.5rem;">About this service</h4>
+                    <p style="color: #64748b;">${service.description}</p>
+                </div>
+                <div style="margin-bottom: 1.5rem;">
+                    <h4 style="margin-bottom: 0.5rem;">What you'll get</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="padding: 0.5rem 0; border-bottom: 1px solid var(--border);">✓ Professional quality work</li>
+                        <li style="padding: 0.5rem 0; border-bottom: 1px solid var(--border);">✓ Delivery in ${service.delivery}</li>
+                        <li style="padding: 0.5rem 0; border-bottom: 1px solid var(--border);">✓ Revision included</li>
+                        <li style="padding: 0.5rem 0;">✓ 24/7 customer support</li>
+                    </ul>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 1rem; border-top: 2px solid var(--border);">
+                    <div>
+                        <div class="price" style="font-size: 2rem;">${service.price}</div>
+                        <span style="color: #64748b; font-size: 0.9rem;">${service.priceUnit}</span>
+                    </div>
+                    <button class="btn btn-primary" onclick="orderService(${service.id})">Order Now</button>
+                </div>
+            `;
+            
+            openModal('service');
+        }
+
+        function orderService(serviceId) {
+            alert('Order functionality will redirect to checkout. Service ID: ' + serviceId);
+            closeModal('service');
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            alert('Login functionality will be implemented with backend');
+            closeModal('login');
+        }
+
+        function handleSignup(e) {
+            e.preventDefault();
+            alert('Signup functionality will be implemented with backend. Verification email will be sent!');
+            closeModal('signup');
+        }
+
+        // Close modal on outside click
+        window.onclick = function(e) {
+            if (e.target.classList.contains('modal')) {
+                e.target.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Search on Enter key
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                performSearch();
+            }
+        });
+    </script>
+</body>
+</html>
